@@ -1,0 +1,1 @@
+Hi! This is just a wiki to help you make scripts for Swirl. See the taskbar on the right for documentation and some tutorials.
