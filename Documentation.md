@@ -173,7 +173,7 @@ Loads an object representing a save file.
 
 ### swirl.onAll(selector, [func])
 Runs a function on a set of sprites in the world.
-If the selector is an object, the function will be ran on all sprites in that object.
+If the selector is an array, the function will be ran on all sprites in that array.
 If the selector is a string, the function will be ran on all sprites of that type.
 If the selector is a function, the second parameter will be ignored and the function will be ran on all objects that exist.
 
@@ -181,7 +181,7 @@ If the selector is a function, the second parameter will be ignored and the func
 
 | Param | Type |
 | --- | --- |
-| selector | <code>Object</code> \| <code>function</code> \| <code>string</code> | 
+| selector | <code>Array</code> \| <code>function</code> \| <code>string</code> | 
 | [func] | <code>function</code> | 
 
 <a name="swirl.resetCanvas"></a>
