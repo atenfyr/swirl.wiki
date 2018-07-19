@@ -34,8 +34,8 @@ Swirl API for scripts.
 
 * [swirl](#swirl) : <code>object</code>
     * [.keys](#swirl.keys) : [<code>Array.&lt;CustomKey&gt;</code>](#CustomKey)
-    * [.getDisplaySize()](#swirl.getDisplaySize) ⇒ <code>number</code> \| <code>number</code>
-    * [.getBounds()](#swirl.getBounds) ⇒ <code>number</code> \| <code>number</code>
+    * [.getDisplaySize()](#swirl.getDisplaySize) ⇒ <code>Array.&lt;number&gt;</code>
+    * [.getBounds()](#swirl.getBounds) ⇒ <code>Array.&lt;number&gt;</code>
     * [.getTracks()](#swirl.getTracks) ⇒ <code>Array</code>
     * [.setTrack([key])](#swirl.setTrack)
     * [.stopMusic()](#swirl.stopMusic)
@@ -46,11 +46,12 @@ Swirl API for scripts.
     * [.save()](#swirl.save) ⇒ [<code>Save</code>](#Save)
     * [.load(saveData)](#swirl.load)
     * [.onAll(selector, [func])](#swirl.onAll)
+    * [.forceRedraw()](#swirl.forceRedraw)
     * [.resetCanvas()](#swirl.resetCanvas)
     * [.resetPlayer(randomly)](#swirl.resetPlayer)
     * [.create(type, [atx], [aty], [lockOntoGrid], [dontAssociate], [vx], [vy])](#swirl.create) ⇒ <code>Phaser.Sprite</code>
-    * [.tieScript(sprite, script)](#swirl.tieScript)
-    * [.untieScript(sprite)](#swirl.untieScript)
+    * [.tieScript(spr, scr)](#swirl.tieScript)
+    * [.untieScript(spr)](#swirl.untieScript)
     * [.getScript(sprite)](#swirl.getScript) ⇒ <code>tiedScript</code>
     * [.registerKey(key, allowHolding, cb)](#swirl.registerKey)
     * [.unbindKey(key)](#swirl.unbindKey)
@@ -65,25 +66,25 @@ An array of bound keys created by [registerKey](registerKey).
 **Kind**: static property of [<code>swirl</code>](#swirl)  
 <a name="swirl.getDisplaySize"></a>
 
-### swirl.getDisplaySize() ⇒ <code>number</code> \| <code>number</code>
+### swirl.getDisplaySize() ⇒ <code>Array.&lt;number&gt;</code>
 Returns the size of the screen.
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
-**Returns**: <code>number</code> - The width of the screen.<code>number</code> - The height of the screen.  
+**Returns**: <code>Array.&lt;number&gt;</code> - The width and height of the screen.  
 <a name="swirl.getBounds"></a>
 
-### swirl.getBounds() ⇒ <code>number</code> \| <code>number</code>
+### swirl.getBounds() ⇒ <code>Array.&lt;number&gt;</code>
 Returns the bounds of the map.
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
-**Returns**: <code>number</code> - The width of the bounding box.<code>number</code> - The height of the bounding box.  
+**Returns**: <code>Array.&lt;number&gt;</code> - The width and height of the bounding box.  
 <a name="swirl.getTracks"></a>
 
 ### swirl.getTracks() ⇒ <code>Array</code>
 Returns an array of valid tracks which can be passed to [setTrack](#swirl.setTrack).
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
-**Returns**: <code>Array</code> - Valid tracks.  
+**Returns**: <code>Array</code> - An array of valid tracks.  
 <a name="swirl.setTrack"></a>
 
 ### swirl.setTrack([key])
@@ -184,6 +185,12 @@ If the selector is a function, the second parameter will be ignored and the func
 | selector | <code>Array</code> \| <code>function</code> \| <code>string</code> | 
 | [func] | <code>function</code> | 
 
+<a name="swirl.forceRedraw"></a>
+
+### swirl.forceRedraw()
+Checks and updates the size of the screen.
+
+**Kind**: static method of [<code>swirl</code>](#swirl)  
 <a name="swirl.resetCanvas"></a>
 
 ### swirl.resetCanvas()
@@ -221,26 +228,26 @@ Creates a brand new sprite.
 
 <a name="swirl.tieScript"></a>
 
-### swirl.tieScript(sprite, script)
+### swirl.tieScript(spr, scr)
 Ties a callback to a sprite which executes upon impact with the player. Note that only one script may be tied to a sprite at a time.
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| sprite | <code>Phaser.Sprite</code> | The sprite to tie this script to. |
-| script | <code>tiedScript</code> | The script to tie to this sprite. |
+| spr | <code>Phaser.Sprite</code> | The sprite to tie this script to. |
+| scr | <code>tiedScript</code> | The script to tie to this sprite. |
 
 <a name="swirl.untieScript"></a>
 
-### swirl.untieScript(sprite)
+### swirl.untieScript(spr)
 Unties a script tied to a sprite, if there is one.
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
 
 | Param | Type |
 | --- | --- |
-| sprite | <code>Phaser.Sprite</code> | 
+| spr | <code>Phaser.Sprite</code> | 
 
 <a name="swirl.getScript"></a>
 
@@ -280,7 +287,7 @@ Unbinds all pre-existing keys bound to the key specified.
 <a name="swirl.formatTime"></a>
 
 ### swirl.formatTime(s)
-Formats a time specified in seconds to the format MM:SS.
+Formats a time specified in seconds with the format MM:SS.
 
 **Kind**: static method of [<code>swirl</code>](#swirl)  
 
