@@ -27,5 +27,3 @@ If you'd like to omit save data and only bundle a script, just leave the first l
 SCRIPTDATA
 ```
 This works because, unlike in URLs, an error will not show if the save data is invalid when loading a swirl file.
-# Conclusion
-That's about it! It's pretty simple to package your own scripts
