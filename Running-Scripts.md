@@ -14,16 +14,16 @@ Note that you can also load a save in the same URL by also adding the load param
 # Swirl Files
 Swirl files (with the .swirl extension) are how data is saved and loaded in [the desktop app](https://github.com/atenfyr/swirl/releases). However, the web version can also load swirl files if you just drag and drop a swirl file onto the window.
 
-Swirl files work in essentially the exact same way as the url does; however, instead of `https://atenfyr.github.io/swirl/?load=LOADDATA&script=SCRIPTDATA`, it's simply LOADDATA and SCRIPTDATA separated by a carriage return.
+Swirl files work in essentially the exact same way as the url does; however, instead of `https://atenfyr.github.io/swirl/?load=LOADDATA&script=SCRIPTDATA`, it's simply LOADDATA and SCRIPTDATA separated by a carriage return, with "SWIRL26(1+" placed in front of LOADDATA.
 ```
-LOADDATA
+SWIRL26(1+LOADDATA
 SCRIPTDATA
 ```
-Take note that (only in swirl files) SCRIPTDATA does accept the URL-safe substitution of base64 used in URLs, but it will also accept plain base64.
+Take note that SCRIPTDATA does accept the URL-safe substitution of base64 used in URLs, but it will also accept plain base64.
 
-If you'd like to omit save data and only bundle a script, just leave the first line blank:
+If you'd like to omit save data and only bundle a script, just set the first line to only "SWIRL26(1+":
 ```
-
+SWIRL26(1+
 SCRIPTDATA
 ```
 This works because, unlike in URLs, an error will not show if the save data is invalid when loading a swirl file.
